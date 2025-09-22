@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sổ Tay Sỏi Tiết Niệu Toàn Tập</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-padding-top: 80px; /* Offset for sticky header */
+            background-color: #f8fafc; /* bg-slate-50 */
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-button.active {
+            color: #0ea5e9; /* sky-500 */
+            border-color: #0ea5e9; /* sky-500 */
+        }
+        .hero-section {
+            background: linear-gradient(rgba(14, 116, 144, 0.85), rgba(8, 51, 68, 0.85)), url('https://placehold.co/1600x800/e2e8f0/667eea?text=H%E1%BB%87+Ti%E1%BA%BFt+Ni%E1%BB%87u') no-repeat center center;
+            background-size: cover;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 700;
+            margin-bottom: 1rem; /* 16px */
+            color: #111827; /* gray-900 */
+            border-bottom: 2px solid #e5e7eb; /* gray-200 */
+            padding-bottom: 0.5rem;
+        }
+        h4 {
+            font-size: 1.125rem; /* 18px */
+            font-weight: 600;
+            margin-top: 1.5rem; /* 24px */
+            margin-bottom: 0.5rem; /* 8px */
+            color: #0891b2; /* cyan-600 */
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.75rem;
+            position: relative;
+        }
+        li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #0ea5e9; /* sky-500 */
+            font-weight: bold;
+        }
+        .treatment-card, .info-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.75rem; /* more rounded */
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease-in-out;
+            border: 1px solid #e5e7eb;
+        }
+        .treatment-card:hover, .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 10vw;
+            font-weight: 800;
+            color: rgba(0, 0, 0, 0.04);
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-gray-800">
+
+    <div class="watermark">TEAMDRCAT</div>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9 text-cyan-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h1 class="text-xl font-bold text-gray-800">Sổ Tay Sỏi Tiết Niệu</h1>
+            </div>
+            <div class="hidden md:flex items-center space-x-6 font-semibold">
+                <a href="#tong-quan" class="text-gray-600 hover:text-cyan-600 transition-colors">Tổng Quan</a>
+                <a href="#benh-sinh" class="text-gray-600 hover:text-cyan-600 transition-colors">Bệnh Sinh</a>
+                <a href="#chan-doan" class="text-gray-600 hover:text-cyan-600 transition-colors">Chẩn Đoán</a>
+                <a href="#dieu-tri" class="text-gray-600 hover:text-cyan-600 transition-colors">Điều Trị</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-20 md:py-32">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">Sổ Tay Sỏi Tiết Niệu Toàn Tập</h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto font-semibold">
+                Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên tài liệu chuẩn Y Hà Nội và các Hướng Dẫn Y Khoa cập nhật.
+            </p>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-6 py-12 relative z-10">
+
+        <!-- Section 1: Tổng quan & Dịch tễ học -->
+        <section id="tong-quan" class="mb-16">
+            <h2 class="flex items-center text-3xl font-bold text-gray-800 mb-6 border-l-4 border-cyan-500 pl-4 bg-clip-text text-transparent bg-gradient-to-r from-cyan-600 to-sky-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3 text-cyan-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                1. Tổng quan & Dịch tễ học
+            </h2>
+            <div class="info-card">
+                <h3>Tần suất và Phân bố</h3>
+                <ul>
+                    <li><b>Tại Việt Nam:</b> Sỏi tiết niệu là bệnh lý rất phổ biến, chiếm 45-50% tổng số các bệnh tiết niệu.</li>
+                    <li><b>Tỷ lệ mắc:</b> Dao động từ 2-12% dân số, tuỳ khu vực. Việt Nam được xếp vào "vành đai sỏi" của thế giới.</li>
+                    <li><b>Lứa tuổi:</b> Thường gặp nhất ở nhóm tuổi lao động 30-60, chiếm 75-80% các trường hợp.</li>
+                    <li><b>Giới tính:</b> Nam giới có nguy cơ mắc bệnh cao hơn nữ giới, với tỷ lệ Nam/Nữ khoảng 3/1.</li>
+                </ul>
+                <h3>Các Yếu tố Nguy cơ</h3>
+                 <div class="grid md:grid-cols-2 gap-8 mt-4">
+                    <div>
+                        <h4>Yếu tố Nội sinh (Cơ địa)</h4>
+                         <ul>
+                            <li><b>Di truyền và Gia đình:</b> Khoảng 25% bệnh nhân có người thân trong gia đình cũng bị sỏi thận.</li>
+                            <li><b>Dị dạng đường tiết niệu:</b> Các bất thường bẩm sinh như thận móng ngựa, hẹp khúc nối bể thận-niệu quản gây ứ đọng nước tiểu.</li>
+                            <li><b>Bệnh lý nền:</b> Cường tuyến cận giáp (gây tăng canxi máu), bệnh Gout (tăng acid uric), nhiễm toan ống thận, bệnh Crohn, sau phẫu thuật giảm béo.</li>
+                            <li><b>Yếu tố khác:</b> Béo phì, tăng huyết áp.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Yếu tố Ngoại sinh (Môi trường & Lối sống)</h4>
+                        <ul>
+                            <li><b>Địa lý và Khí hậu:</b> Tỷ lệ mắc bệnh cao hơn ở vùng khí hậu nóng, khô do cơ thể dễ mất nước, làm nước tiểu cô đặc.</li>
+                            <li><b>Uống không đủ nước:</b> Là yếu tố nguy cơ quan trọng nhất. Nguy cơ tăng cao khi lượng dịch uống vào < 1.5-2 lít/ngày.</li>
+                            <li><b>Chế độ ăn:</b> Chế độ ăn giàu protein động vật, natri (muối), và các thực phẩm chứa nhiều oxalat (rau chân vịt, các loại hạt...).</li>
+                            <li><b>Nghề nghiệp:</b> Những công việc đòi hỏi ngồi lâu, ít vận động (tài xế, nhân viên văn phòng).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Nguyên nhân và Cơ chế bệnh sinh -->
+        <section id="benh-sinh" class="mb-16">
+            <h2 class="flex items-center text-3xl font-bold text-gray-800 mb-6 border-l-4 border-cyan-500 pl-4 bg-clip-text text-transparent bg-gradient-to-r from-cyan-600 to-sky-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3 text-cyan-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                2. Nguyên nhân & Bệnh sinh
+            </h2>
+            <div class="info-card">
+                <h3>Thành phần hóa học & Cấu trúc sỏi</h3>
+                <ul>
+                    <li><b>Sỏi Calci (65-70%):</b> Là loại phổ biến nhất, chủ yếu là Calci Oxalat và Calci Phosphat.</li>
+                    <li><b>Sỏi Nhiễm trùng (Struvite / PAM) (15-20%):</b> Hình thành trong môi trường nước tiểu kiềm do nhiễm các vi khuẩn sinh urease (vd: Proteus). Thường có kích thước lớn, dạng san hô.</li>
+                    <li><b>Sỏi Acid Uric (Khoảng 10%):</b> Liên quan đến bệnh Gout, béo phì. Hình thành trong môi trường nước tiểu acid.</li>
+                    <li><b>Sỏi Cystine (Khoảng 1%):</b> Do bệnh di truyền hiếm gặp (Cystinuria).</li>
+                    <li><b>Cấu trúc:</b> Sỏi được hình thành từ một mạng lưới chất hữu cơ (matric) làm nền, sau đó các tinh thể vô cơ lắng đọng và phát triển.</li>
+                </ul>
+                <h3>Các Thuyết và Cơ chế tạo sỏi</h3>
+                <ul>
+                    <li><b>Thuyết quá bão hòa:</b> Nồng độ các chất tạo sỏi (canxi, oxalat, acid uric...) trong nước tiểu vượt quá ngưỡng hòa tan, dẫn đến kết tinh. Đây là cơ chế cốt lõi.</li>
+                    <li><b>Thiếu chất ức chế:</b> Nước tiểu chứa các chất ức chế kết tinh tự nhiên như Citrate, Magie. Sự thiếu hụt các chất này làm tăng nguy cơ tạo sỏi.</li>
+                    <li><b>Vai trò của pH nước tiểu:</b> pH acid (<5.5) thúc đẩy sỏi Acid Uric và Cystine. pH kiềm (>7.0) thúc đẩy sỏi Struvite và Canxi Phosphat.</li>
+                    <li><b>Thuyết nhân sỏi:</b> Sỏi bắt đầu hình thành từ một "nhân" ban đầu, có thể là một cụm tinh thể, mảnh tế bào chết, hoặc dị vật.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 3: Chẩn đoán -->
+        <section id="chan-doan" class="mb-16">
+            <h2 class="flex items-center text-3xl font-bold text-gray-800 mb-6 border-l-4 border-cyan-500 pl-4 bg-clip-text text-transparent bg-gradient-to-r from-cyan-600 to-sky-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3 text-cyan-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                3. Chẩn đoán Lâm sàng và Hình ảnh học
+            </h2>
+            <!-- Tab Buttons -->
+            <div class="mb-4 border-b border-gray-200">
+                <nav class="flex flex-wrap -mb-px" aria-label="Tabs" role="tablist">
+                    <button type="button" class="tab-button active" id="tab-btn-soi-than" role="tab" aria-controls="tab-content-soi-than">Sỏi Thận</button>
+                    <button type="button" class="tab-button" id="tab-btn-soi-nieu-quan" role="tab" aria-controls="tab-content-soi-nieu-quan">Sỏi Niệu Quản</button>
+                    <button type="button" class="tab-button" id="tab-btn-soi-bang-quang" role="tab" aria-controls="tab-content-soi-bang-quang">Sỏi Bàng Quang</button>
+                </nav>
+            </div>
+            <!-- Tab Content -->
+            <div class="info-card">
+                <!-- Sỏi Thận Content -->
+                <div id="tab-content-soi-than" class="tab-content active" role="tabpanel">
+                    <h3>Chẩn đoán Sỏi Thận (Sỏi Đài - Bể Thận)</h3>
+                    <h4>Lâm sàng</h4>
+                    <ul>
+                        <li><b>Cơn đau quặn thận:</b> Đau dữ dội, khởi phát đột ngột ở hông lưng khi sỏi gây tắc nghẽn.</li>
+                        <li><b>Đau âm ỉ:</b> Đau tức hông lưng khi sỏi chưa gây tắc nghẽn (đặc biệt sỏi san hô).</li>
+                        <li><b>Đái máu:</b> Thường là vi thể, có thể đại thể sau khi vận động mạnh.</li>
+                        <li><b>Triệu chứng nhiễm trùng:</b> Sốt, rét run, tiểu đục nếu có biến chứng viêm đài bể thận.</li>
+                        <li><b>Khám thực thể:</b> Thận to, vỗ hông lưng đau.</li>
+                    </ul>
+                    <h4>Hình ảnh học</h4>
+                    <ul>
+                        <li><b>Siêu âm:</b> Phương pháp sàng lọc đầu tay. Phát hiện sỏi (hình ảnh tăng âm có bóng lưng), đánh giá mức độ ứ nước.</li>
+                        <li><b>X-quang KUB:</b> Hữu ích cho sỏi cản quang (sỏi canxi). Không thấy sỏi không cản quang (acid uric).</li>
+                        <li><b>CT không tiêm thuốc (NCCT):</b> <b>Tiêu chuẩn vàng</b>. Xác định chính xác kích thước, vị trí, mật độ (độ cứng) của tất cả các loại sỏi và đánh giá biến chứng.</li>
+                    </ul>
+                    <h4>Biến chứng</h4>
+                    <p>Ứ nước, ứ mủ thận, viêm đài bể thận, áp xe thận, suy thận, tăng huyết áp.</p>
+                </div>
+                <!-- Sỏi Niệu Quản Content -->
+                <div id="tab-content-soi-nieu-quan" class="tab-content" role="tabpanel">
+                    <h3>Chẩn đoán Sỏi Niệu Quản</h3>
+                    <h4>Lâm sàng</h4>
+                    <ul>
+                        <li><b>Cơn đau quặn thận điển hình:</b> Đau dữ dội từ hông lưng, lan dọc theo đường đi của niệu quản xuống vùng bẹn và cơ quan sinh dục.</li>
+                        <li><b>Triệu chứng kích thích bàng quang:</b> Tiểu rắt, tiểu buốt, tiểu gấp khi sỏi nằm ở đoạn 1/3 dưới, gần bàng quang.</li>
+                        <li><b>Đái máu:</b> Rất thường gặp, thường là vi thể.</li>
+                        <li><b>Buồn nôn và nôn:</b> Phản xạ thần kinh do cơn đau dữ dội.</li>
+                    </ul>
+                    <h4>Hình ảnh học</h4>
+                    <ul>
+                        <li><b>CT không tiêm thuốc (NCCT):</b> Là lựa chọn tốt nhất để chẩn đoán cấp cứu, cho thấy rõ viên sỏi và các dấu hiệu tắc nghẽn thứ phát (giãn niệu quản, thâm nhiễm mỡ quanh thận).</li>
+                        <li><b>Siêu âm:</b> Chủ yếu thấy dấu hiệu gián tiếp là thận ứ nước. Khó thấy sỏi ở niệu quản đoạn giữa.</li>
+                        <li><b>X-quang KUB:</b> Có thể thấy sỏi cản quang, nhưng dễ bị che lấp bởi hơi trong ruột hoặc xương.</li>
+                    </ul>
+                     <h4>Biến chứng</h4>
+                    <p>Ứ nước/ứ mủ thận, suy thận cấp (nếu tắc 2 bên/thận duy nhất), thủng niệu quản (hiếm), hẹp niệu quản thứ phát.</p>
+                </div>
+                <!-- Sỏi Bàng Quang Content -->
+                <div id="tab-content-soi-bang-quang" class="tab-content" role="tabpanel">
+                    <h3>Chẩn đoán Sỏi Bàng Quang</h3>
+                    <h4>Lâm sàng</h4>
+                    <ul>
+                        <li><b>Triệu chứng đường tiểu dưới (LUTS):</b> Đau vùng trên xương mu, tiểu rắt, tiểu buốt, tiểu gấp.</li>
+                        <li><b>Đái ngắt quãng:</b> Dấu hiệu kinh điển. Dòng tiểu đang chảy đột ngột dừng lại, thay đổi tư thế có thể tiểu tiếp được.</li>
+                        <li><b>Đái máu cuối bãi:</b> Máu xuất hiện ở cuối dòng nước tiểu.</li>
+                        <li>Thường có bệnh nền gây tắc nghẽn như phì đại tuyến tiền liệt (ở nam giới).</li>
+                    </ul>
+                    <h4>Hình ảnh học</h4>
+                    <ul>
+                        <li><b>Siêu âm:</b> Rất hiệu quả. Thấy viên sỏi di động trong lòng bàng quang khi thay đổi tư thế bệnh nhân.</li>
+                        <li><b>X-quang KUB:</b> Thấy rõ sỏi cản quang ở vùng hạ vị.</li>
+                        <li><b>Soi bàng quang:</b> Chẩn đoán xác định, quan sát trực tiếp viên sỏi, đánh giá niêm mạc và tìm nguyên nhân (u, dị vật).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Điều trị -->
+        <section id="dieu-tri" class="mb-16">
+            <h2 class="flex items-center text-3xl font-bold text-gray-800 mb-6 border-l-4 border-cyan-500 pl-4 bg-clip-text text-transparent bg-gradient-to-r from-cyan-600 to-sky-500">
+                 <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3 text-cyan-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                4. Điều trị
+            </h2>
+            
+            <!-- Phân mục Sỏi Thận -->
+            <div class="treatment-card">
+                 <h3>Điều trị Sỏi Thận</h3>
+                 <p class="mb-4 text-gray-600">Lựa chọn phương pháp phụ thuộc vào kích thước, vị trí, độ cứng của sỏi và triệu chứng của bệnh nhân.</p>
+                 <ul>
+                    <li><b>Theo dõi & Nội khoa:</b> Áp dụng cho sỏi nhỏ (<5mm), không triệu chứng, đặc biệt ở đài dưới. Bao gồm uống nhiều nước, điều trị dự phòng theo thành phần sỏi (vd: kiềm hóa nước tiểu cho sỏi acid uric).</li>
+                    <li><b>Tán sỏi ngoài cơ thể (ESWL):</b> Dùng sóng xung kích. Chỉ định tốt nhất cho sỏi < 20mm ở bể thận hoặc đài trên/giữa, sỏi không quá cứng.</li>
+                    <li><b>Nội soi niệu quản mềm tán sỏi (RIRS):</b> Dùng ống soi mềm qua đường tự nhiên. Lựa chọn tốt cho sỏi < 20-25mm, đặc biệt ở đài dưới hoặc khi ESWL thất bại.</li>
+                    <li><b>Lấy sỏi qua da (PCNL):</b> <b>Lựa chọn hàng đầu cho sỏi lớn > 20mm và sỏi san hô.</b> Tạo đường hầm từ lưng vào thận để tán và lấy sỏi.</li>
+                    <li><b>Phẫu thuật (Nội soi/Mở):</b> Hiện nay rất hạn chế, chỉ dành cho các trường hợp sỏi san hô quá phức tạp, dị dạng giải phẫu hoặc khi các phương pháp ít xâm lấn khác thất bại.</li>
+                 </ul>
+            </div>
+
+            <!-- Phân mục Sỏi Niệu Quản -->
+            <div class="treatment-card">
+                 <h3>Điều trị Sỏi Niệu Quản</h3>
+                 <p class="mb-4 text-gray-600">Cần xử trí cấp cứu nếu có tắc nghẽn kèm sốt hoặc trên thận duy nhất.</p>
+                 <ul>
+                    <li><b>Điều trị nội khoa tống sỏi (MET):</b> Lựa chọn đầu tiên cho sỏi không biến chứng, kích thước < 10mm, đặc biệt ở 1/3 dưới. Sử dụng thuốc giảm đau (NSAIDs) và thuốc chẹn alpha (Tamsulosin).</li>
+                    <li><b>Nội soi niệu quản tán sỏi (URS):</b> <b>Lựa chọn hàng đầu và hiệu quả nhất cho sỏi 1/3 giữa và 1/3 dưới</b>, hoặc khi MET thất bại. Dùng ống soi cứng hoặc mềm tán sỏi bằng Laser.</li>
+                    <li><b>Tán sỏi ngoài cơ thể (ESWL):</b> Lựa chọn cho sỏi < 15-20mm ở 1/3 trên. Tỷ lệ thành công thấp hơn URS.</li>
+                    <li><b>Dẫn lưu khẩn cấp (Stent JJ/PCN):</b> Bắt buộc thực hiện khi có tắc nghẽn kèm nhiễm trùng (sốt). Việc lấy sỏi sẽ được thực hiện ở thì hai.</li>
+                    <li><b>Phẫu thuật nội soi/mở:</b> Hiếm khi cần thiết, dành cho sỏi lớn, kẹt lâu ngày, thất bại với nội soi.</li>
+                 </ul>
+            </div>
+
+            <!-- Phân mục Sỏi Bàng Quang -->
+            <div class="treatment-card">
+                <h3>Điều trị Sỏi Bàng Quang</h3>
+                <p class="mb-4 text-gray-600">Mục tiêu là lấy sạch sỏi và phải giải quyết triệt để nguyên nhân gây ứ đọng nước tiểu.</p>
+                <ul>
+                    <li><b>Tán sỏi bàng quang qua nội soi (Cystolithotripsy):</b> Là phương pháp được lựa chọn hàng đầu. Đưa máy soi qua niệu đạo, dùng năng lượng (laser, siêu âm, cơ học) để tán vỡ và hút sạch sỏi.</li>
+                    <li><b>Phẫu thuật mở:</b> Chỉ định cho sỏi quá lớn (>4-5cm) không thể tán nội soi an toàn, hoặc khi cần kết hợp xử lý các vấn đề phức tạp khác (túi thừa lớn, phì đại TTL quá lớn).</li>
+                    <li><b>Xử lý nguyên nhân:</b> Cần thực hiện đồng thời hoặc sau khi lấy sỏi, ví dụ: cắt đốt nội soi tuyến tiền liệt (TURP), tạo hình hẹp niệu đạo... để ngăn ngừa sỏi tái phát.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Sổ Tay Sỏi Tiết Niệu Toàn Tập | TEAMDRCAT</p>
+        </div>
+    </footer>
+
+    <script>
+        // Function to handle tab switching
+        function setupTabs(tabButtonsSelector, tabContentsSelector) {
+            const tabButtons = document.querySelectorAll(tabButtonsSelector);
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Deactivate all buttons and content panels in the same group
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    const contentGroupSelector = tabContentsSelector.split(' ')[0];
+                    document.querySelectorAll(contentGroupSelector).forEach(content => content.classList.remove('active'));
+
+                    // Activate the clicked button and its corresponding content panel
+                    button.classList.add('active');
+                    const targetContentId = button.getAttribute('aria-controls');
+                    document.getElementById(targetContentId).classList.add('active');
+                });
+            });
+        }
+        
+        // Setup tabs for Diagnosis section
+        setupTabs('.tab-button', '.tab-content');
+        
+        // Style adjustments for tab buttons
+        document.querySelectorAll('.tab-button').forEach(button => {
+            const baseClasses = ['py-3', 'px-4', 'font-semibold', 'text-center', 'border-b-2', 'border-transparent', 'hover:text-sky-500', 'hover:border-sky-500', 'focus:outline-none', 'transition-colors', 'duration-300', 'cursor-pointer'];
+            button.classList.add(...baseClasses);
+            if(!button.classList.contains('active')){
+                button.classList.add('text-gray-500');
+            }
+        });
+
+    </script>
+</body>
+</html>
+
